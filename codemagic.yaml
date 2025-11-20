@@ -1,0 +1,17 @@
+workflows:
+  ios-workflow:
+    name: iOS Build
+    environment:
+      groups: []
+      ios_signing:
+        distribution_type: development
+    triggering:
+      events:
+        - push
+    scripts:
+      - name: Build iOS IPA
+        script: |
+          flutter build ipa --release
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/ios/ipa/Runner.app
